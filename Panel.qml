@@ -200,6 +200,12 @@ Panel {
 
   readonly property color ink: root.bar
     ? root.bar.foreground : Commons.Color.foreground
+  // Shibumi's clear bar samples the wallpaper and exposes an adaptive ink
+  // through barForeground; the popup keeps the theme's normal ink.
+  readonly property bool clearBar: !!(root.bar && root.bar.signPalette)
+  readonly property color barInk: root.clearBar
+    ? (root.bar.barForeground ?? root.bar.signPalette.ink ?? root.ink)
+    : root.ink
   readonly property color accent: root.bar
     ? root.bar.urgent : Commons.Color.accent
   readonly property color mutedInk: Commons.Util.alpha(root.ink, 0.62)
@@ -1083,7 +1089,7 @@ Panel {
     fixedWidth: root.barButtonWidth
     slotSize: Style.space(58)
     fontFamily: root.fontFamily
-    foreground: root.ink
+    foreground: root.barInk
     tooltipText: root.tooltipText
 
     onPressed: function(buttonCode) {

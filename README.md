@@ -8,6 +8,8 @@ forecast, and opinions about the weather.
 ![Statusphere settings](preview-settings.png)
 
 - Bar button: current condition glyph + temperature, with a hover tooltip.
+  Follows Shibumi's clear-bar ink (the same wallpaper-adaptive colour as the
+  clock) when a clear bar is active; opaque and glass bars keep theme ink.
 - Popup: location, large icon + temperature, `FEELS` line, a weather comment,
   humidity / wind / rain tiles, a 3-day forecast, and a footer with the last
   update time and refresh. The cog opens a settings page with **General**
